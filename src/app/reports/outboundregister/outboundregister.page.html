@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Outbound Register</ion-title>
+  </ion-toolbar>
+  <form [formGroup]="newSL">
+    <ion-row>
+      <ion-col size="2.5" class="padding">From:</ion-col>
+      <ion-col size="4">
+        <ion-datetime displayFormat="YYYY-MM-DD" formControlName="fromDate" placeholder="Select Date"(ionChange)="changeFromDate($event)" ></ion-datetime>  
+      </ion-col>
+      <ion-col size="1.5"  class="padding" style="padding: 15px 0px;">To:</ion-col>
+      <ion-col size="4">
+        <ion-datetime displayFormat="YYYY-MM-DD"  formControlName="toDate" placeholder="Select Date" (ionChange)="changeToDate($event)" ></ion-datetime>  
+      </ion-col>
+    </ion-row>
+    <div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.fromDate.errors?.required">
+      Please select from date.
+    </div>
+    <div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.toDate.errors?.required">
+      Please select to date.
+    </div>
+    
+    <ion-row>
+      <ion-col offset="4">
+        <p class="alignment" style="text-align: right;padding-left: 8px;">Source:</p>
+      </ion-col>
+      <ion-col >
+         <ion-select class="width100 ionselectborder" formControlName="source" placeholder="choose"> 
+          <ion-select-option value="Device">Device</ion-select-option>
+          <ion-select-option value="Server">Server</ion-select-option>
+        </ion-select>
+      </ion-col>
+    </ion-row>
+   </form>
+</ion-header>
+
+<ion-content>
+  <br>
+ 
+
+
+  <div  *ngIf="this.show">
+    <div class="tablebg">
+    <div *ngIf="this.show">
+      <ion-row class="ionrowborder1 width100"> 
+        <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+        <ion-col size="10">SAPId</ion-col>
+      </ion-row>
+    </div>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.inbounddata1;let i=index;"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10">{{data.SapId}}</ion-col>
+    </ion-row> 
+  </div>
+</div>
+
+ 
+  
+
+  
+  
+  </ion-content>
+  <ion-footer>
+    <ion-row>
+      <!-- <ion-col size="6">
+        <p>
+        Total Pallets: 0</p></ion-col> -->
+      <!-- <ion-col size="2">
+        <input  type="text" value="0" class="inputalign">
+      </ion-col> -->
+      <ion-col size="12">
+        <p>
+        Total Count: {{this.length}}</p></ion-col>
+      <!-- <ion-col size="2">
+        <input  type="text"  value="{{this.length}}" class="inputalign">
+      </ion-col> -->
+    </ion-row>
+    <div class="btn-group" style="padding-right: 7px;">
+      <ion-button (click)="btnDisplay()" class="iongreenbutton">
+        <ion-icon name="checkmark-outline"></ion-icon>
+
+      </ion-button>
+      <ion-button (click)="btnExit()"  class="ionbtn1 ionredbutton">
+        <ion-icon name="close-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+  </ion-footer>

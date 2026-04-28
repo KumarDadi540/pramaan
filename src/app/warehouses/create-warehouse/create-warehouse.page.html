@@ -1,0 +1,109 @@
+
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Details</ion-title>
+  </ion-toolbar> 
+</ion-header>
+<ion-content  class="contentbg">
+     <br>
+     <form  [formGroup]="createwarehouseform">
+    <ion-row>
+      <ion-col size="2.2" class="textalign">
+        Code:
+      </ion-col>
+      <ion-col size="4">
+        <input type="text" class="singleInfield" formControlName="code" style="width: -webkit-fill-available;">
+        <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.code.errors?.required">
+          Please Enter WH Code.
+        </div>
+      </ion-col>
+      <ion-col size="3" class="textalign">
+        H Prefix:
+      </ion-col>
+      <ion-col size="2.5">
+       <input type="text" class="singleInfield" formControlName="hprefix" style="width: -webkit-fill-available;">
+       <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.hprefix.errors?.required">
+        Please Enter H Prefix.
+       </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="2.2" class="textalign">
+        S.L:
+      </ion-col>
+      <ion-col size="9.6">
+        <input type="text" formControlName="sl" class="singleInfield">
+        <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.sl.errors?.required">
+         Please Enter S.L.
+         </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="2.2" class="textalign">
+        Name:
+      </ion-col>
+      <ion-col size="9.6">
+        <input type="text" formControlName="name" class="singleInfield">
+        <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.name.errors?.required">
+          Please Enter WH Name.
+          </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="2.2" class="textalign">
+        Area:
+      </ion-col>
+      <ion-col size="9.6">
+        <input formControlName="area" type="text" class="singleInfield">
+        <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.area.errors?.required">
+          Please Enter Area Name.
+          </div>
+      
+      </ion-col>
+    </ion-row>
+ 
+      <!-- <ion-radio-group formControlName="networkmode" >
+    <ion-row>
+      <ion-col size="6">
+        <ion-item  lines="none" class="ion-text-right" style="--background: transparent;">          
+          <ion-radio value="online"  style="margin-left: 36px;"></ion-radio>
+          <ion-label> On-Line</ion-label>
+        </ion-item>
+      </ion-col>
+      <ion-col size="6">
+        <ion-item  lines="none"  class="ion-text-right"  style="--background: transparent;">          
+          <ion-radio value="offline" style="margin-left: 36px;"></ion-radio>
+          <ion-label>Off-Line</ion-label>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+   
+
+   
+    </ion-radio-group> -->
+    <!-- <ion-row>
+      <ion-col>
+    <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.networkmode.errors?.required">
+      Please Select NetworkMode.
+      </div>
+    </ion-col>
+    </ion-row> -->
+    <ion-row>
+      <ion-col size="12" style="text-align:right;">
+        <ion-button class="iongreenbutton" (click)="btnOk()">
+          <ion-icon name="checkmark-outline"></ion-icon>      
+        </ion-button>
+      <!-- </ion-col>
+      <ion-col size="4"> -->
+        <ion-button  class="ionredbutton" (click)="btncancel()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+    
+      </ion-col>
+    </ion-row>
+    <!-- <p style="text-align: right;">
+      <ion-button class="btnText" (click)="btnOk()">OK</ion-button>
+      <ion-button class="btnText" (click)="btncancel()">Cancel</ion-button>
+    </p> -->
+  </form>
+</ion-content>

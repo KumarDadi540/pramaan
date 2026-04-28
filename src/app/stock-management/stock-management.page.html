@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Stock Management</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+<ion-content class="contentbg">
+  <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">1</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons" (click)="btnExcessShort()">Excess/Short</ion-button></ion-col>
+  </ion-row>
+  <ion-row class="rowcss" (click)="whreturns()">
+    <ion-col size="3" class="colslogo">2</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons">WH Returns</ion-button></ion-col>
+  </ion-row>
+  <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">3</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons" (click)="dcOrIdcReturns()">DC / IDC Returns</ion-button></ion-col>
+  </ion-row>
+  <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">4</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons" (click)="excessSetoff()">Excess SET-OFF</ion-button></ion-col>
+  </ion-row>
+  <!-- <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">5</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons" (click)="lessSetoff()">Short SET-OFF</ion-button></ion-col>
+  </ion-row> -->
+  <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">5</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons" (click)="stocketod()">Stock E to D</ion-button></ion-col>
+  </ion-row>
+  <ion-row class="rowcss" (click)="DtoMain()">
+    <ion-col size="3" class="colslogo">6</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons">Stock D to Main</ion-button></ion-col>
+  </ion-row>
+  <ion-row class="rowcss" (click)="MaintoD()">
+    <ion-col size="3" class="colslogo">7</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons">Stock Main to D</ion-button></ion-col>
+  </ion-row>
+  <!-- <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">9</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons">Stock Location Update</ion-button></ion-col>
+  </ion-row> -->
+  <ion-row class="rowcss" (click)="flushstock()">
+    <ion-col size="3" class="colslogo">8</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons">Flush Stock</ion-button></ion-col>
+  </ion-row>
+  <ion-row class="rowcss">
+    <ion-col size="3" class="colslogo">9</ion-col>
+    <ion-col size="9"><ion-button expand="block" class="buttons" (click)="btnReplacemmments()">Replacements</ion-button></ion-col>
+  </ion-row>
+</ion-content>
+<ion-footer>
+     <ion-button  (click)="btnExit()"  class="ionbtn1 ionredbutton">
+      <ion-icon name="close-outline"></ion-icon>
+
+     </ion-button>
+   
+</ion-footer>

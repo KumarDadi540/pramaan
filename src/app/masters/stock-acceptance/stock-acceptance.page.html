@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Stock Acceptance</ion-title>
+  </ion-toolbar>
+  <ion-row>
+    <ion-col size="12" style="padding: 10px 0px;">
+      <ion-input [(ngModel)]="this.searchvalue" placeholder="Enter SAPID" (keyup.enter)="checkacceptence()"
+        class="ionselectborder bgcolor" type="text" autofocus="true" #txt1>
+      </ion-input>
+    </ion-col>
+  </ion-row>
+</ion-header>
+
+
+<ion-content class="contentbg">
+
+  <div style="border:solid 1px">
+    <div class="ionrowborder width100">
+      <ion-row>
+        <!-- <ion-col size="2" class="borderrightnew">S.No</ion-col> -->
+        <ion-col size="3" class="borderrightnew">OuterId</ion-col>
+        <ion-col size="4" class="borderrightnew">OuterIdType</ion-col>
+        <ion-col size="3">Select</ion-col>
+      </ion-row>
+    </div>
+    <div class="width100">
+      <ion-row class="ionrowborder1" *ngFor="let data of this.stockacceptance;let i=index;">
+        <ion-col size="2" class="ioncolborderleft borderrightnew">{{i+1}}</ion-col>
+        <!-- <ion-col size="3"   class="borderrightnew" *ngIf="data.Main[0].OuterId">{{data.Main[0].OuterId}}</ion-col>
+      <ion-col size="3"  class="borderrightnew" *ngIf="data.Main[0].InnerId">{{data.Main[0].InnerId}}</ion-col>
+      <ion-col size="3" class="borderrightnew" *ngIf="data.Main[0].PalletId">{{data.Main[0].PalletId}}</ion-col> -->
+        <ion-col size="3" class="borderrightnew">{{data.OuterId}}</ion-col>
+        <!-- <ion-col size="3" class="borderrightnew" *ngIf="data.PalletId">{{data.PalletId}}</ion-col> -->
+
+        <!-- <ion-col size="4" class="borderrightnew" *ngIf="data.TableName=='tblInBoundMain'">case</ion-col>
+      <ion-col size="4" class="borderrightnew" *ngIf="data.TableName=='tblInBoundDetail'">case</ion-col>
+      <ion-col size="4" class="borderrightnew" *ngIf="data.TableName=='tblPalletMain'">pallet</ion-col>
+      <ion-col size="4" class="borderrightnew" *ngIf="data.TableName=='tblPalletDetail'">case</ion-col> -->
+        <ion-col size="4" class="borderrightnew"  *ngIf="data.OuterIdType != 0">case</ion-col>
+        <ion-col size="4" class="borderrightnew"  *ngIf="data.OuterIdType == 0">pallet</ion-col>
+
+        <ion-col size="3">
+          <ion-select placeholder="select" (ionChange)="selectdataofoption($event,i,data)">
+
+            <ion-select-option value="Excess">Excess</ion-select-option>
+            <ion-select-option value="Lost">Lost</ion-select-option>
+            <ion-select-option value="Damage">Damage</ion-select-option>
+            <ion-select-option value="None">None</ion-select-option>
+
+          </ion-select>
+        </ion-col>
+      </ion-row>
+      
+      <!-- <ion-row class="ionrowborder1" *ngFor="let data of this.stockacceptanceP;let i=index;">
+        <ion-col size="3" class="borderrightnew" *ngIf="data.PalletId">{{data.PalletId}}</ion-col>
+        <ion-col size="4" class="borderrightnew"  *ngIf="data.PalletId">pallet</ion-col>
+
+        <ion-col size="3">
+          <ion-select placeholder="select" (ionChange)="selectdataofoption($event,i,data)">
+            <ion-select-option value="Excess">Excess</ion-select-option>
+            <ion-select-option value="Lost">Lost</ion-select-option>
+            <ion-select-option value="Damage">Damage</ion-select-option>
+            <ion-select-option value="None">None</ion-select-option>
+          </ion-select>
+        </ion-col>
+      </ion-row> -->
+
+    </div>
+  </div>
+
+</ion-content>
+<ion-footer class="footerbg">
+  <ion-row>
+    <ion-col class="boundTitles"><p>Pallets: {{this.palletcount}}</p></ion-col>
+    <!-- <ion-col class="boundCount"><p class="countBg">{{this.palletcount}}</p></ion-col> -->
+    <ion-col class="boundTitles">
+      <p class="textright">Cases: {{this.casecount}}</p>
+    </ion-col>
+    <!-- <ion-col class="boundCount"><p class="countBg">{{this.casecount}}</p></ion-col> -->
+
+  </ion-row>
+  <div class="btn-group" style="padding-right: 7px;">
+    <ion-button class="iongreenbutton" (click)="btnsubmit(this.stockacceptance1)">
+      <ion-icon name="checkmark-outline"></ion-icon>
+
+    </ion-button>
+    <ion-button (click)="btnExit()" class="ionredbutton" style="float: right;">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+</ion-footer>

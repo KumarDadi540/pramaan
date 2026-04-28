@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>DC / IDC Return</ion-title>
+  </ion-toolbar>
+
+  <ion-row>
+    
+      <ion-col size="12">
+       <ion-input (ionChange)="clear($event)" (keyup.enter)="checksapidnew()"  [(ngModel)]="checksapidinput"  class="ionselectborder bgcolor"  placeholder="Enter SAP Id"  type="text" style="background: white;">
+      </ion-input>   
+     </ion-col>
+   </ion-row> 
+
+</ion-header>
+
+<ion-content class="contentbg">
+   
+
+  <h4 class="setoff">Set OFF Method</h4>
+  <ion-row>
+    <ion-radio-group style="width: 100%;" (ionChange)="RadioChange($event)">
+      <ion-item>
+        <ion-radio value="SO"></ion-radio> 
+        <ion-label style="margin-left: 10px;">S.O</ion-label>
+      </ion-item>
+     
+      <ion-item>        
+        <ion-radio value="ReturnSetoff"></ion-radio>
+        <ion-label style="margin-left: 10px;">Return Setoff</ion-label>
+      </ion-item>
+      
+      <ion-item>
+        <ion-radio value="DirectSetoff"></ion-radio>
+        <ion-label  style="margin-left: 10px;">Direct Setoff</ion-label>
+      </ion-item>
+      </ion-radio-group>
+  </ion-row>
+  
+    <ion-row  style="width: 100%;" *ngIf="this.showsetoff" >
+      <ion-col size="6"><p style="text-align: left;">Set off:</p></ion-col>
+     <ion-col size="6">
+       <ion-input [(ngModel)]="setoffvalue" class="ionselectborder bgcolor"   type="text" style="background: white;">
+      </ion-input>   
+     </ion-col>
+   </ion-row>
+   
+   <ion-row  style="width: 100%;" *ngIf="this.showreturn">
+      <ion-col size="6"><p style="text-align: left;">STN Number:</p></ion-col>
+     <ion-col size="6">
+       <ion-input  class="ionselectborder bgcolor" [(ngModel)]="stnnumber"  type="text" style="background: white;">
+      </ion-input>   
+     </ion-col>
+   </ion-row>   
+ 
+  <h4 class="setoff">Details</h4>
+ 
+  <div   style="border:solid 1px">
+    
+    <ion-row class="ionrowborder1 width100"> 
+      <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+      <ion-col size="10">OuterId</ion-col>
+      
+    </ion-row>
+   
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.OutBounddatadetails;let i=index;"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10" *ngIf="data.OuterId">{{data.OuterId}}</ion-col>
+    </ion-row>
+  </div>
+ 
+
+   
+ 
+</ion-content>
+<ion-footer class="footerbg">
+  <p>Total Ids : {{this.length}}</p>
+  <div  style="float: left;">
+    <!-- <button (click)="btnNew()">New</button> -->
+    <ion-button class="iongreenbutton" (click)="btnClick()">
+      <ion-icon name="checkmark-outline"></ion-icon>
+    </ion-button>
+  </div>
+  <div  style="float: right;">
+    <ion-button class="ionredbutton" (click)="btnExt()">
+      <ion-icon name="close-outline"></ion-icon>
+    </ion-button>
+  </div> 
+</ion-footer>

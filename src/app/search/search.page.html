@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Search</ion-title>
+  </ion-toolbar>
+  </ion-header>
+<ion-content>
+<ion-row>
+  <ion-col size="4"><p style="text-align: center;">Input / Search</p></ion-col>
+  <ion-col size="8">
+    <ion-input  class="ionselectborder bgcolor" [(ngModel)]='searchtext' (keyup.enter)="search(this.searchtext)"  type="text">
+   </ion-input>   
+  </ion-col>
+</ion-row>
+<div>  
+  <ion-row class="ionrowborder1 width100" *ngFor="let data of this.datapusharray;let i=index;"> 
+    <ion-col size="2" class="ioncolborderleft">{{i}}</ion-col>
+    <ion-col size="5" *ngIf="data.OuterId">{{data.OuterId}}</ion-col>
+    <ion-col size="5" *ngIf="data.InnerId">{{data.InnerId}}</ion-col>
+  </ion-row> 
+</div>
+</ion-content>
+<ion-footer class="footerbg">
+  <div class="btn-group" style="padding-right: 7px;">
+      <ion-button (click)="btnExit()"  class="ionbtn1 ionredbutton">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+  </div>
+</ion-footer>

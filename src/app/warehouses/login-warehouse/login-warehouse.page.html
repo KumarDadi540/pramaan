@@ -1,0 +1,66 @@
+
+<ion-content #content>
+  <div class="bgAuth">
+  <ion-row>
+    <ion-col>
+      <img src="../../assets/images/logo_big.png" style="width: 151px;"/>
+    </ion-col>
+    <ion-col>
+      <h2 class="title">Supply Chain Management</h2>
+    </ion-col>
+  </ion-row>
+<h1 class="WHcode">{{this.code}}</h1>
+<form  [formGroup]="loginForm">
+      <ion-row>
+        <ion-col size="12"> 
+          <p class="loginPara">User Name  </p>
+        </ion-col>
+       
+      </ion-row>
+      <div  class="widthoflogin"> 
+          <input type="text"  formControlName="username" class="width border-radius" > 
+      </div>
+      <div class="ion-text-left errormsg" *ngIf="loginForm.get('username').hasError('pattern') && loginForm.get('username').touched">
+        <p style="color:red;"> User Name allows only lower/upper case letters.</p>
+      </div> 
+      <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.username.errors?.required">
+        Please Enter User Name.
+      </div>
+      <ion-row>
+        <ion-col  size="12"> 
+          <p class="loginPara">Password  </p>
+        </ion-col>
+       
+      </ion-row>
+<div  class="widthoflogin"> 
+    <input type="password"  (focus)="setInputFocus($event)" formControlName="password"  (keyup.enter)="btnLogin()" class="width border-radius" > 
+  </div>
+      <div class="ion-text-left errormsg" *ngIf="isSubmitted && errorControl.password.errors?.required">
+      Please Enter Password.
+      </div>
+   
+      <p class="btnalign">
+    <ion-button  class="iongreenbutton btnwidth" (click)="btnLogin()">
+      <ion-icon name="checkmark-outline"></ion-icon>      
+        <!-- Login -->
+    </ion-button>
+    <ion-button  class="ionredbutton btnwidth" (click)="btnExit()">
+      <ion-icon name="close-outline"></ion-icon>
+      <!-- Exit -->
+    </ion-button>
+  </p>
+</form>
+
+<div class="bottominputlogin"> 
+  <div class="footertitle">
+   <h6 class="version">Version:1.0.0</h6>
+   <h5 style="margin-top: 0px;
+   margin-bottom: 0px;">Powered by Pranathi</h5>
+  </div>
+</div>
+</div>
+</ion-content>
+<!-- <ion-footer>
+  <h6 class="version">Version:1.0.0</h6>
+  <h5 class="footertitle">Powered by Pranathi</h5>
+</ion-footer> -->

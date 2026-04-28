@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Excess stock-set off</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-row>
+    <ion-col size="4"><p style="text-align: center;">SAP</p></ion-col>
+    <ion-col size="8">
+      <ion-input  class="ionselectborder bgcolor" [(ngModel)]="this.sapiddata" (keyup.enter)="checksapiddata(this.sapiddata)"  type="text" style="background: white;">
+     </ion-input>   
+    </ion-col>
+  </ion-row>
+  <div style="border:solid 1px">
+    <ion-row class="ionrowborder1 width100" *ngIf="this.show"> 
+      <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+      <ion-col size="10">OuterId</ion-col>    
+    </ion-row>
+    <div  >
+    <ion-row class="ionrowborder1 width100" *ngFor="let data1 of this.data;let i=index;">
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10" *ngIf=" data1.Main[0].PalletId">{{data1.Main[0].PalletId}}</ion-col>
+      <ion-col size="10" *ngIf="data1.Main[0].OuterId">{{data1.Main[0].OuterId}}</ion-col>
+   
+    </ion-row>
+    
+  </div>
+  </div>
+  
+</ion-content>
+<ion-footer>
+  <ion-row>
+    <ion-col size="4">
+      <p>STN Number:</p>
+    </ion-col>
+    <ion-col size="8">
+      <ion-input  class="ionselectborder bgcolor" [(ngModel)]="this.STNno"  type="text" style="background: white;">
+      </ion-input>   
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size="12">
+      <p style="text-align: left;">Total Ids: {{this.length}}</p>
+    </ion-col>
+    <!-- <ion-col size="2">
+      <p>{{this.length}}</p>
+    </ion-col> -->
+  </ion-row>
+  <div class="btn-group" style="float: left;">
+    <!-- <ion-button (click)="btnNew()">
+      <ion-icon name="pencil-outline"></ion-icon>
+
+    </ion-button> -->
+    <ion-button class="ionbtn1 iongreenbutton" (click)="btnClick()">
+      <ion-icon name="checkmark-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button class="ionredbutton" (click)="btnExt()">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div> 
+</ion-footer>

@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Less stock-set off</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-row>
+    <!-- <ion-col size="4"><p style="text-align: center;">SAP</p></ion-col> -->
+    <ion-col size="12">
+      <ion-input  class="ionselectborder bgcolor" placeholder="Enter SAP Id"  type="text" style="background: white;">
+     </ion-input>   
+    </ion-col>
+  </ion-row>
+  <div class="verticalheight" style="border:solid 1px">
+    <!-- <ion-row class="ionrowborder">
+      <ion-col size="8" class="ioncolborderleft">Type</ion-col>
+      <ion-col size="4">Count</ion-col>
+    </ion-row> -->
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.datatablefinalData;let i=index;"> 
+      <ion-col size="2" class="ioncolborderleft">{{i}}</ion-col>
+      <ion-col size="10">{{data.productName}}</ion-col>
+    </ion-row>
+  </div>
+  <ion-row>
+    <ion-col size="4">
+      <p style="text-align: right;">STN Number:</p>
+    </ion-col>
+    <ion-col size="8">
+      <ion-input  class="ionselectborder bgcolor"   type="text" style="background: white;">
+      </ion-input>   
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size="4">
+      <p style="text-align: right;">Total Ids:</p>
+    </ion-col>
+    <ion-col size="8">
+      <p></p>
+    </ion-col>
+  </ion-row>
+</ion-content>
+<ion-footer class="footerbg">
+  <div style="float: left;">
+    <!-- <ion-button (click)="btnNew()">
+      <ion-icon name="pencil-outline"></ion-icon>
+
+    </ion-button> -->
+    <ion-button class="iongreenbutton" (click)="btnClick()">
+      <ion-icon name="checkmark-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button (click)="btnExt()" class="ionredbutton">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div> 
+</ion-footer>

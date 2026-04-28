@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Stock Ledger</ion-title>
+  </ion-toolbar>
+  <form [formGroup]="newSL">
+    <ion-row>
+      <ion-col size="3">
+        <p class="alignment" style="text-align: left;padding-left: 8px;">Items:</p>
+      </ion-col>
+      <ion-col size="9">
+        <ion-select class="width100 ionselectborder"  formControlName="itemid" multiple="false"  placeholder="choose"> 
+          <ion-select-option  *ngFor="let data of this.Products" value="{{data.ProductID}}">{{data.ProductCode}}</ion-select-option>
+        </ion-select>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="2.5" class="padding">From:</ion-col>
+      <ion-col size="4">
+        <ion-datetime displayFormat="YYYY-MMM-DD" formControlName="fromDate" placeholder="Select Date" (ionChange)="changeFromDate($event)" ></ion-datetime>  
+      </ion-col>
+      <ion-col size="1.5"  class="padding" style="padding: 15px 0px;">To:</ion-col>
+      <ion-col size="4">
+        <ion-datetime displayFormat="YYYY-MMM-DD"  formControlName="toDate" placeholder="Select Date" (ionChange)="changeToDate($event)" ></ion-datetime>  
+      </ion-col>
+    </ion-row>
+    <div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.fromDate.errors?.required">
+      Please select from date.
+    </div>
+    <div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.toDate.errors?.required">
+      Please select to date.
+    </div>
+    </form>
+    <div class="btn-group" style="padding-right: 7px;text-align:right;">
+      <ion-button class="iongreenbutton" (click)="btnDisplay()">
+        <ion-icon name="checkmark-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+</ion-header>
+<ion-content class="contentbg">
+  <br> 
+  
+  
+  
+
+  <div *ngIf="this.show">
+    <ion-row class="ionrowborder width100"> 
+      <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+       <ion-col size="4"  class="ioncolborderleft">ProductCode</ion-col>
+      <ion-col size="3"  class="ioncolborderleft">InQty</ion-col>
+      <ion-col size="3">OutQty</ion-col>
+    
+   </ion-row>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.data;let i=index;"> 
+          <ion-col size="2" class="ioncolborderleft">{{i}}</ion-col>
+           <ion-col size="4"  class="ioncolborderleft">{{data.ProductCode}}</ion-col>
+          <ion-col size="3"  class="ioncolborderleft">{{data.InQty}}</ion-col>
+          <ion-col size="3">{{data.OutQty}}</ion-col>
+        
+    </ion-row>
+  </div>
+
+
+  
+  
+  
+  </ion-content>
+  <ion-footer class="footerbg">
+    <ion-row>
+      <ion-col size="4">
+        <p >Opening:</p>
+      </ion-col>
+      <ion-col size="8">
+        <ion-input type="text" value="{{this.opening}}" Maxlength ="20">
+          </ion-input>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="4">
+        <p >Closing:</p>
+      </ion-col>
+      <ion-col size="8">
+        <ion-input type="text" value="{{this.closing}}" Maxlength ="20">
+          </ion-input>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="3" >Total In:</ion-col>
+      <ion-col  size="3">
+        <ion-input type="text" value="{{this.InQty}}" Maxlength ="20"></ion-input>
+  
+      </ion-col>
+      <ion-col size="3" >Total Out:</ion-col>
+      <ion-col  size="3">
+        <ion-input  type="text" value="{{this.OutQty}}" Maxlength ="20"></ion-input>
+      </ion-col>
+    </ion-row>
+    <div class="btn-group" style="padding-right: 7px;">
+       <ion-button (click)="btnExit()"  class="ionbtn1 ionredbutton">
+        <ion-icon name="close-outline"></ion-icon>
+
+       </ion-button>
+    </div>
+  </ion-footer>

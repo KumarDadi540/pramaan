@@ -1,0 +1,45 @@
+
+
+ 
+ion-tab-button {
+    // --ripple-color: var(--ion-color-medium);
+    --ripple-color: blue;
+    // --background: #bf3131 !important;  
+    height:50px;    
+    font-size: 16px;
+    margin-left: 0.5px;
+    margin-right: 0.5px;    
+  
+    --color-selected: #428cff;
+    // --color-selected: var(--ion-color-medium);
+    ion-icon{
+      height: 20px;
+           color: #fff;
+         }
+  }
+  
+  ion-tab-button.tab-selected {
+    height:80px;
+    --background: #000!important;
+    margin-left: 0.5px;
+    margin-right: 0.5px; 
+    height:60px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;;
+    font-size: 9px;
+    --color-selected: #428cff;
+    ion-icon{
+      color: #428cff;
+      height: 20px;
+      font-weight:bold;
+    }
+  }
+  .overlay{
+    --background: blue !important;
+    --color: #fff;
+  }
+  .overlay1{
+     
+     --background: #fff!important; 
+ --color: #000;
+  } 

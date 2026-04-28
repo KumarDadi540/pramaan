@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Replacements</ion-title>
+  </ion-toolbar>
+  <ion-row>
+     <ion-col size="12">
+      <ion-input [(ngModel)]="this.SapId" placeholder="Enter SAPID" (keyup.enter)="checksapid()" class="ionselectborder bgcolor"   type="text">
+      </ion-input> 
+    </ion-col>
+  </ion-row>
+ 
+  </ion-header>
+
+  <ion-content>
+    <div *ngIf="this.show">
+      <ion-row class="ionrowborder width100"> 
+        <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+        <ion-col size="5" class="ioncolborderleft">OuterId</ion-col>
+        <ion-col size="5">Select</ion-col>
+        
+      </ion-row>
+      <ion-row class="ionrowborder1 width100" *ngFor="let data of this.OutBoundDetails1;let i=index;"> 
+        <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+        <ion-col size="5" class="ioncolborderleft">{{data.OuterId}}</ion-col>
+        <ion-col size="5">
+          <ion-select placeholder="select" (ionChange)="selectdataofoption($event,i,data)">
+            <ion-select-option value="Damage">Damage</ion-select-option>
+            <ion-select-option value="None">None</ion-select-option>
+         
+          </ion-select>
+        </ion-col>
+      </ion-row>
+    </div>
+   <div [hidden]="!this.replacedetailsdata.length">
+     <br>
+     <p>Mark as Damaged</p>
+    <ion-row class="ionrowborder width100"> 
+      <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+      <ion-col size="10" class="ioncolborderleft">OuterId</ion-col>
+       </ion-row>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.replacedetailsdata;let i=index;"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10" class="ioncolborderleft">{{data.NewOuterId}}</ion-col>
+      
+    </ion-row>
+   </div>
+    </ion-content>
+    <ion-footer>
+      <ion-row>
+        <ion-col>
+          Total Case: {{this.casecount}}
+        </ion-col>
+        <ion-col style="text-align: right;">
+          Total Pallet: {{this.Palletcount}}
+        </ion-col>
+      </ion-row>       
+      <div class="btn-group" style="padding-right: 7px;"> 
+        <ion-button class="iongreenbutton" (click)="btnSubmit()" > 
+           <ion-icon name="checkmark-outline"></ion-icon>
+          </ion-button>
+        
+        <ion-button (click)="btnExit()" style="float:right;"  class="ionredbutton">
+          <ion-icon name="close-outline"></ion-icon>
+    
+        </ion-button>
+      </div>
+
+    </ion-footer>

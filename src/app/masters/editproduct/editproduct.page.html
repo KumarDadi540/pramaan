@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Product Details</ion-title>
+  </ion-toolbar>
+  </ion-header>
+<ion-content>
+<br>
+<form [formGroup]="editproductform">
+<ion-row>
+  <ion-col size="4">
+    <p class="alignment">Product Code:</p>
+  </ion-col>
+  <ion-col size="8">
+    <input type="text"  formControlName="Productcode" [(ngModel)]="this.Productcode" class="inputalign">
+  </ion-col>
+</ion-row>
+<div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.Productcode.errors?.required">
+  Please Enter Product Code.
+</div>
+<ion-row>
+  <ion-col size="4">
+    <p class="alignment">Product Name:</p>
+  </ion-col>
+  <ion-col size="8">
+    <input type="text"  formControlName="Productname" [(ngModel)]="this.Productname" class="inputalign">
+  </ion-col>
+</ion-row>
+<div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.Productname.errors?.required">
+  Please Enter Product Code.
+</div>
+<ion-row>
+  <ion-col size="4">
+    <p class="alignment">Child Count:</p>
+  </ion-col>
+  <ion-col size="8">
+    <input type="text"  formControlName="Childcount" [(ngModel)]="this.Childcount" class="inputalign">
+  </ion-col>
+</ion-row>
+<div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.Childcount.errors?.required">
+  Please Enter ChildCount.
+</div>
+</form>
+
+</ion-content>
+<ion-footer class="footerbg">
+  <div class="btn-group" style="float: right;padding-right: 7px;">
+    <ion-button (click)="btnOk()" class="iongreenbutton">
+      <ion-icon name="checkmark-outline"></ion-icon>
+    </ion-button>
+    <ion-button (click)="btnCancel()"  class="ionbtn1 ionredbutton">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+</ion-footer>

@@ -1,0 +1,55 @@
+
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Pallet Breakage</ion-title>
+  </ion-toolbar> 
+  <ion-row>
+    <!-- <ion-col size="3">
+      <p> Pallet Id:</p>
+    </ion-col> -->
+    <ion-col size="12"><ion-input PlaceHolder="Enter Pallet Id:" style="border: 1px solid;" type="text" [(ngModel)]="this.palletid"  (keyup.enter)="Checkpallet(this.palletid)"></ion-input></ion-col>
+  <!-- <ion-col size="2">
+    <p><ion-icon (click)="Checkpallet(this.palletid)" name="arrow-forward-outline"></ion-icon></p>
+  </ion-col> -->
+  </ion-row>
+</ion-header>
+<ion-content> 
+  <div  *ngIf="this.show">
+    <div class="tablebg">
+  <ion-row *ngIf="this.show" class="ionrowborder1 width100">
+    <ion-col  class="ioncolborderleft">S.No</ion-col>
+    <ion-col>OuterId</ion-col> 
+  </ion-row>
+  <ion-row  class="ionrowborder1 width100" *ngFor="let data of this.palletdata;let i=index;">
+    <ion-col class="ioncolborderleft">{{i+1}}</ion-col>
+    <ion-col>{{data.OuterId}}</ion-col>
+  </ion-row>
+</div>
+</div>
+</ion-content>
+<ion-footer>
+  <ion-row>
+    <ion-col size="8">
+     <p>Total Cases: {{this.totalcases}}</p>
+     </ion-col>
+    <!-- <ion-col size="2">
+      <input  type="text"  value="{{this.totalcases}}" class="inputalign">
+    </ion-col> -->
+  </ion-row>
+  <div class="btn-group" style="float: left;">
+    <!-- <ion-button (click)="btnNew()">
+      <ion-icon name="pencil-outline"></ion-icon>
+
+    </ion-button> -->
+    <ion-button class="iongreenbutton" (click)="Breakpallet(this.palletdata)">
+      <ion-icon name="checkmark-outline"></ion-icon>
+<!-- Break Pallet -->
+    </ion-button>
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button class="ionredbutton" (click)="btnExt()">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div> 
+</ion-footer>

@@ -1,0 +1,44 @@
+{
+  "_from": "cordova-plugin-keyboard-scroll@0.0.2",
+  "_id": "cordova-plugin-keyboard-scroll@0.0.2",
+  "_inBundle": false,
+  "_integrity": "sha512-s+aE1MaZC+f7o0rIH+QlULVXt0iFwldrZbm5WqdvNWakxsW49Jp8i6Ms8I2uEhWoeYmy+8L7TgJPDXpJ8Y9N4g==",
+  "_location": "/cordova-plugin-keyboard-scroll",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "version",
+    "registry": true,
+    "raw": "cordova-plugin-keyboard-scroll@0.0.2",
+    "name": "cordova-plugin-keyboard-scroll",
+    "escapedName": "cordova-plugin-keyboard-scroll",
+    "rawSpec": "0.0.2",
+    "saveSpec": null,
+    "fetchSpec": "0.0.2"
+  },
+  "_requiredBy": [
+    "#DEV:/"
+  ],
+  "_resolved": "https://registry.npmjs.org/cordova-plugin-keyboard-scroll/-/cordova-plugin-keyboard-scroll-0.0.2.tgz",
+  "_shasum": "e26c5a1b2ba1da13db522714a0b5e796754b908d",
+  "_spec": "cordova-plugin-keyboard-scroll@0.0.2",
+  "_where": "/home/nssdt022/Sasi/Ionic/hht",
+  "bundleDependencies": false,
+  "cordova": {
+    "id": "cordova-plugin-keyboard-scroll",
+    "platforms": [
+      "ios"
+    ]
+  },
+  "deprecated": false,
+  "description": "Fix iOS scroll bug when keyboard is showed.",
+  "engines": {
+    "cordova": ">=3.4.0"
+  },
+  "keywords": [
+    "cordova",
+    "keyboard",
+    "ios"
+  ],
+  "name": "cordova-plugin-keyboard-scroll",
+  "version": "0.0.2"
+}

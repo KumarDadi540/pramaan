@@ -1,0 +1,7 @@
+{
+  "name": "hht",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

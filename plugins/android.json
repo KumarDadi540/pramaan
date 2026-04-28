@@ -1,0 +1,55 @@
+{
+  "prepare_queue": {
+    "installed": [],
+    "uninstalled": []
+  },
+  "config_munge": {
+    "files": {}
+  },
+  "installed_plugins": {
+    "cordova-plugin-dbcopy": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-device": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-file": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-filechooser": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-filepath": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-ionic-keyboard": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-ionic-webview": {
+      "ANDROID_SUPPORT_ANNOTATIONS_VERSION": "27.+",
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-keyboard-scroll": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-network-information": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-splashscreen": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-statusbar": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-plugin-whitelist": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "cordova-sqlite-storage": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    },
+    "uk.co.workingedge.cordova.plugin.sqliteporter": {
+      "PACKAGE_NAME": "io.ionic.hht"
+    }
+  },
+  "dependent_plugins": {}
+}

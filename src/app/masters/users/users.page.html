@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Users</ion-title>
+  </ion-toolbar>
+  </ion-header>
+<ion-content>
+ 
+<div class="table-container">
+  <table>
+    <tr class="tableheading">
+      <th class="th">
+        User Name
+      </th>
+      <th class="th">User Type</th> 
+    </tr>
+    <tr *ngFor="let user of this.usersdata"  (click)="select(user)"  [ngStyle]="user.selected==true && {'background': '#ff7563'}">
+      <td class="td">{{user.UserName}}</td>
+      <td class="td">{{user.UserType}}</td>
+    </tr>
+    
+  </table>
+</div>
+
+
+</ion-content>
+<ion-footer>
+ 
+  
+  <ion-row>
+    <p>Total Users: {{this.count}} </p>
+  </ion-row>
+  <div class="btn-group" style="float: left;">
+    <ion-button (click)="btnNew()"  class="fontsizebtn"> 
+      <ion-icon name="pencil-outline"></ion-icon>
+    </ion-button>
+    <ion-button (click)="btnEdit()" class="ionbtn1 iongreenbutton">
+      <ion-icon name="create-outline"></ion-icon>
+    </ion-button>
+    <!-- <ion-button (click)="btnAccess()" class="ionbtn1">Access</ion-button> -->
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button class="ionredbutton" (click)="btnExit()">
+      <ion-icon name="close-outline"></ion-icon>
+    </ion-button>
+  </div>
+</ion-footer>

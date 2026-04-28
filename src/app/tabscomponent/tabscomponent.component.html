@@ -1,0 +1,18 @@
+ 
+<ion-tabs>
+  <ion-tab-bar slot="bottom"> 
+    <ion-tab-button (click)="presentPopover('Masters')" [ngClass]="(this.colorName=='Masters')?'overlay1':'overlay'" >
+       <ion-label>Masters</ion-label>
+    </ion-tab-button>
+    <ion-tab-button (click)="presentPopover('Transactions')" [ngClass]="(this.colorName=='Transactions')?'overlay1':'overlay'" >
+       <ion-label>Transactions</ion-label>
+    </ion-tab-button>
+    <ion-tab-button (click)="presentPopover('Reports')" [ngClass]="(this.colorName=='Reports')?'overlay1':'overlay'">
+       <ion-label>Reports</ion-label>
+    </ion-tab-button>
+    <!-- <ion-tab-button (click)="permissions()" [ngClass]="(this.colorName=='Permissions')?'overlay1':'overlay'">
+       <ion-label>Access</ion-label>
+    </ion-tab-button> -->
+  </ion-tab-bar>
+
+</ion-tabs>

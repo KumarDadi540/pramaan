@@ -1,0 +1,192 @@
+
+ .btn-group button {
+  background-color: cornflowerblue; /* Green background */
+  border: 1px solid black; /* Green border */
+  color: white; /* White text */
+  padding: 7px 20px; /* Some padding */
+  cursor: pointer; /* Pointer/hand icon */
+  float: left; /* Float the buttons side by side */
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.btn-group button:not(:last-child) {
+  // border-right: none; /* Prevent double borders */
+}
+.ionbtn1{
+  margin-left:10px;
+}
+
+ion-grid {
+  min-height: 100%;
+ }
+
+/* Clear floats (clearfix hack) */
+.btn-group:after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+/* Add a background color on hover */
+.btn-group button:hover {
+  background-color: blue;
+}
+.ionselectborder{
+  border:1px solid #666666;
+}
+
+.ionrowborder{
+    border:1px solid #666666;
+    text-align: left;
+    background: blue;
+    color: #fff;
+}
+.ionrowborder1{
+  border:1px solid #666666;
+  text-align: left; 
+}
+.ioncolborderleft{
+    border-right:1px solid #666666;
+}
+.borderdate{
+  border:1px solid #666666;
+  
+}
+.searchbar-input-container.sc-ion-searchbar-md{
+  border:1px solid #666666;
+
+}
+.serach{
+  margin-bottom: 10px;
+  // margin-top: 10px;
+}
+.toolbarbg{
+  --background: #000!important;
+  color:#fff;
+}
+.btndashboard{
+  width:23%;
+}
+.btndashboard1{
+  width:31%;
+}
+.btngroup100{
+  width:100%;
+}
+.errormsg{
+  color:red;
+}
+.margintop{
+  margin-top:8px;
+}
+.width100{
+  width: 100% !important;;
+}
+.verticalheight{
+  height: 80%;
+  overflow-y: scroll;
+  margin-bottom: 100px;
+}
+.bottominputlogin{
+  position: fixed;
+  width: 100%;
+  bottom: 0px;
+}
+.bottominput{
+  position: fixed;
+  width: 100%;
+  background: #fff;
+  bottom: 105px;
+}
+.close{
+  margin-top: 0px;
+  background: red;
+  text-align: center;
+  padding: 8px;
+}
+.iconfontsize{
+  font-size: 16px;;
+}
+.keyboardheight{
+  height: 30px;;
+}
+.borderbreakage{
+  border: 1px solid #000;
+  height:100%; 
+}
+.borderfordate{
+  border: 1px solid #000;
+}
+.widthoflogin{ 
+  // margin-left: 5px;
+  margin-left: 2.5%;
+    width: 95%;
+}
+// login css
+.bgAuth {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      color:#fff;
+      background-image: linear-gradient(to bottom, #3880ff, #f5f6f9);
+  }
+  .loginPara{
+    margin: 4px;
+    text-align: left;
+    color: #fff;
+    font-weight:bold;
+}
+.title{
+  font-weight: bold;
+  color: #fff;
+  padding-top: 18%;
+}
+.footertitle{
+  background: #000;
+  color: white;
+  text-align: center;
+  margin: 0%;
+  padding: 10px;
+}
+.texttranform1{
+  text-transform: none;
+  color: #f5f6f9;
+  width: 30%;
+  --background: #3a81ff;
+  --border-radius: 50px;
+  font-size:16px;
+}
+.border-radius{
+  border-radius: 50px; 
+  color:#000;
+} 
+.ionredbutton{
+  --background:red;
+  font-size: 20px;
+  font-weight: bold;
+  // width:20%;
+}
+.iongreenbutton{
+  --background:green;
+  font-size: 20px;
+  font-weight: bold;
+  // width:20%;
+}
+.fontsizebtn{
+  font-size: 20px;
+}
+.textright{
+  text-align: right;
+}
+
+
+
+
+ 
+.popover-content.sc-ion-popover-md {
+  border-radius: 4px!important;
+  // height: 37vh!important;
+  top: auto!important;
+}

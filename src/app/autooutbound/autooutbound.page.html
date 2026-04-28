@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Auto Acceptance</ion-title>
+  </ion-toolbar> 
+  <div>
+    <form [formGroup]="outboundform">
+      <ion-row>
+        <ion-col size="12">
+        <ion-input type="text"
+         class="width100 ionselectborder" (keyup.enter)="submit()" formControlName="OuterId" PlaceHolder="OuterId">
+         </ion-input>
+      </ion-col>
+      <!-- <ion-col size="2" (click)="submit()">
+        <p style="margin-top: 11px;
+        margin-bottom: 0px;">
+          <ion-icon style="font-size: 25px;" name="arrow-forward-outline"></ion-icon>
+        </p>     
+
+      </ion-col> -->
+      </ion-row>
+
+    </form>
+  </div>
+</ion-header>
+
+<ion-content>  
+<ion-row>
+  <ion-col size="5"><p>Session Count:</p></ion-col>
+  <ion-col><p>{{this.count}}</p></ion-col>
+</ion-row>
+    <!-- <div class="verticalheight width100">
+    <ion-row class="ionrowborder width100">
+      <ion-col size="2" class="ioncolborderleft">S.L</ion-col>
+      <ion-col size="10" class="ioncolborderleft">InnerId</ion-col>
+       </ion-row>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.data1;let i=index;" (click)="selectinnerid(data)"  [ngStyle]="data.selected==true && {'background': '#ff7563'}"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10" class="ioncolborderleft">{{data.InnerId}}</ion-col>
+      </ion-row>
+  </div>
+  <br>   -->
+</ion-content>
+<ion-footer>
+ 
+    <!-- <div class="btn-group" style="float: left;">
+      <ion-button class="ionbtn" (click)="btnNew()">New</ion-button>
+      <ion-button class="ionbtn1"  (click)="btnSave()">Save</ion-button>
+    </div> -->
+    <div class="btn-group" style="float: right;">
+      <ion-button class="ionbtn ionredbutton"  (click)="btnExit()">
+        <ion-icon name="close-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+</ion-footer>

@@ -1,0 +1,159 @@
+.logo{
+    width: 190px;
+    // margin-left: 25%;
+    margin-top: 18%;
+}
+.version{
+    text-align: center;
+    color: #fff;
+}
+.WHcode{
+    text-align: center;
+    color: fff;
+    font-weight: bold;
+}
+.User{
+    text-align: center;
+    color: fff;
+    font-weight: bold;
+}
+.optioins{
+    padding: 12px;
+    margin: 0px;
+    font-weight: bold;
+    color: #3880ff;
+}
+.optioins:hover{
+    background: #3880ff;
+    color: white;
+    border: solid 1px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+.card{
+    border: solid 2px;
+    padding: 5px;
+}
+.hr{
+    background: black;
+    margin: 0px;
+    border-width: 1px;
+}
+
+/* Tooltip container */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    // border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+  }
+  
+  /* Tooltip text */
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 197px;
+    // background-color: black;
+    color: #fff;
+    text-align: left;
+    padding: 5px 0;
+    border-radius: 6px;
+   
+  bottom: 100%;
+  left: 88%;
+  margin-left: -60px;
+
+    /* Position the tooltip text - see examples below! */
+    position: absolute;
+    z-index: 1;
+  }
+ 
+ .tooltip1 .tooltiptext1 {
+    visibility: hidden;
+    width: 220px;
+    // background-color: black;
+    color: #fff;
+    text-align: left;
+    padding: 5px 0;
+    border-radius: 6px;
+   
+  bottom: 100%;
+  left: 0;
+  margin-left: -60px;
+
+    /* Position the tooltip text - see examples below! */
+    position: absolute;
+    z-index: 1;
+  }
+ 
+  /* Show the tooltip text when you mouse over the tooltip container */
+  .tooltip:hover .tooltiptext {
+    visibility: visible;
+  }
+
+
+  .btn-group button {
+    color: black; /* White text */
+    padding: 7px 8px; /* Some padding */
+    cursor: pointer; /* Pointer/hand icon */
+    float: left; /* Float the buttons side by side */
+    font-weight: bold;
+    font-size: 15px;
+  }
+  
+  .btn-group button:not(:last-child) {
+    border-right: none; /* Prevent double borders */
+  }
+  
+  /* Clear floats (clearfix hack) */
+  .btn-group:after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+  
+  /* Add a background color on hover */
+  .btn-group button:hover {
+    background-color: white;
+    border: solid 1px;
+  }
+  .imgres{
+    width: 50px;
+    height: 50px;
+  }
+
+
+  ion-tab-button {
+    // --ripple-color: var(--ion-color-medium);
+    --ripple-color: blue;
+    --background: #bf3131 !important;  
+    height:50px;    
+    font-size: 9px;
+    margin-left: 0.5px;
+    margin-right: 0.5px;    
+    --color: #fff;
+    --color-selected: #428cff;
+    // --color-selected: var(--ion-color-medium);
+    ion-icon{
+      height: 20px;
+           color: #fff;
+         }
+  }
+  
+  ion-tab-button.tab-selected {
+    height:80px;
+    --background: #000!important;
+    margin-left: 0.5px;
+    margin-right: 0.5px; 
+    height:60px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;;
+    font-size: 9px;
+    --color-selected: #428cff;
+    ion-icon{
+      color: #428cff;
+      height: 20px;
+      font-weight:bold;
+    }
+  }
+  

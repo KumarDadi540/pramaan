@@ -1,0 +1,127 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>In Bound</ion-title>
+  </ion-toolbar> 
+  <form [formGroup]="inboundform">
+    <ion-row>
+      <ion-col size="12">
+        <ion-searchbar style="padding: 0px;" value="{{this.SeletedProductName}}" [(ngModel)]="searchtext"   (ionChange)="datashow($event)" [ngModelOptions]="{standalone: true}" placeholder="Search"></ion-searchbar>
+    
+      </ion-col> 
+      <div *ngIf="this.show" style="width:100%;">
+      <ion-card (click)="selecttag(data)" *ngFor="let data of this.Products  | filter:searchtext">
+      <p>{{data.ProductName}}</p>
+      </ion-card>
+      </div> 
+    </ion-row>
+    <ion-row>
+      <!-- <ion-col size="2">
+        <p class="margintop">Code: </p> 
+      </ion-col> -->
+      <ion-col size="11">
+        <!-- <ion-input type="text" PlaceHolder="Enter Code" *ngIf="this.hideinput" hideKeyboard (ionChange)="checkcode($event)" value="{{this.code}}" class="width100 ionselectborder" formControlName="Code"  >
+        </ion-input>
+        <ion-input type="text" PlaceHolder="Enter Code" *ngIf="!this.hideinput"  (ionChange)="checkcode($event)" value="{{this.code}}" class="width100 ionselectborder" formControlName="Code"  >
+        </ion-input> -->
+        <!-- <ion-input type="text" PlaceHolder="Enter Code" *ngIf="this.hideinput" hideKeyboard [(ngModel)]="this.code" (ionChange)="checkcode1($event)"  class="width100 ionselectborder" formControlName="Code"  >
+        </ion-input>
+        <ion-input type="text" PlaceHolder="Enter Code" *ngIf="!this.hideinput"  [(ngModel)]="this.code" (ionChange)="checkcode1($event)"   class="width100 ionselectborder" formControlName="Code"  >
+        </ion-input> -->
+        <!-- <ion-input type="text" PlaceHolder="Enter Code"    [(ngModel)]="this.code" (keyup.enter)="checkcode1(this.code)"  #input1  class=" ionselectborder" formControlName="Code"  >
+        </ion-input> -->
+        <ion-input type="text" PlaceHolder="Input / Scan Product Code" (keydown.Tab)="Tabclick($event)"  (keypress)="onKeypress($event)" *ngIf="this.hideinput" hideKeyboard #input1   [(ngModel)]="this.code" (keyup.enter)="checkcode1(this.code)" value="{{this.code}}" class="width100 ionselectborder" formControlName="Code"  >
+        </ion-input>
+        <ion-input type="text" PlaceHolder="Input / Scan Product Code" (keydown.Tab)="Tabclick($event)" (keypress)="onKeypress($event)" *ngIf="!this.hideinput" [(ngModel)]="this.code" #input1   (keyup.enter)="checkcode1(this.code)" value="{{this.code}}" class="width100 ionselectborder" formControlName="Code"  >
+        </ion-input> 
+        </ion-col>
+      <ion-col size="1">
+        
+      <img class="keyboardheight"  (click)="clickkeyboard('Yes')" *ngIf="this.hideinput" src="../../../assets/images/keyboard.png" alt="">  
+      <img class="keyboardheight"  (click)="clickkeyboard('No')" *ngIf="!this.hideinput" src="../../../assets/keyboard.png" alt="">  
+   
+    </ion-col>
+    </ion-row>
+  
+
+  </form>
+      <div class="btn-group" style="float: right;">
+      <ion-button class="ionbtn iongreenbutton" (click)="btnAdd()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+      <ion-button class="ionbtn1 ionredbutton"  (click)="btnRemove()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>  
+    <ion-row class="ionrowborder width100">
+      <ion-col size="2" class="ioncolborderleft">S.L</ion-col>
+      <ion-col size="10">InnerId</ion-col>
+    </ion-row>
+</ion-header>
+
+<ion-content> 
+ 
+    <!-- <div class="verticalheight width100"> -->
+    <div>
+   
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.inneridSavedLocal;let i=index;"  (click)="selectinnerid(data)"  [ngStyle]="data.selected==true && {'background': '#ff7563'}"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10">{{data.innerid}}</ion-col>
+    </ion-row>
+   </div>
+    <!-- </div> -->
+  <!-- <div class="bottominput">
+    <ion-row>
+    
+      <ion-col size="12">
+        <ion-input type="text" PlaceHolder="Enter OuterId"   [(ngModel)]="Inboundouterid"   #input  disabled="{{isDisabled}}"  class="width100 ionselectborder"    (keyup.enter)="btnSave(this.sessioncount1)">
+        </ion-input>
+        </ion-col>
+      
+    </ion-row>
+</div> -->
+</ion-content>
+<ion-footer>
+  <ion-row responsive-sm>
+    
+    <ion-col size="12">
+      <ion-input type="text" PlaceHolder="Enter OuterId" *ngIf="this.hideinput" hideKeyboard (keydown.Tab)="Tabclick1($event)"   [(ngModel)]="this.Inboundouterid"    #input  disabled="{{isDisabled}}"  class="width100 ionselectborder"    (keyup.enter)="btnSave(this.sessioncount1)">
+      </ion-input>
+      <ion-input type="text" PlaceHolder="Enter OuterId" *ngIf="!this.hideinput" (keydown.Tab)="Tabclick1($event)" [(ngModel)]="this.Inboundouterid"    #input  disabled="{{isDisabled}}"  class="width100 ionselectborder"    (keyup.enter)="btnSave(this.sessioncount1)">
+      </ion-input>
+
+
+
+
+      <!-- <ion-textarea rows="3" cols="3" (keydown.Tab)="Tabclick1($event)" [(ngModel)]="this.Inboundouterid"   (keyup.enter)="btnSave1()"   placeholder="Enter OuterId">
+
+      </ion-textarea> -->
+
+      </ion-col>
+    
+  </ion-row>
+  <ion-row>
+    <ion-col size="6">
+      <p>Session Count: {{this.sessioncount1}}</p>
+    </ion-col>
+    <ion-col  size="6">
+      <p class="textright">Total Items: {{this.inneridSavedLocallength1}}</p>
+    </ion-col>
+   
+  </ion-row>
+    <div class="btn-group" style="float: left;">
+      <!-- <ion-button class="ionbtn" (click)="btnNew()">
+        <ion-icon name="pencil-outline"></ion-icon>
+
+      </ion-button> -->
+      <ion-button class="iongreenbutton"  (click)="btnSave(this.sessioncount1)">
+        <ion-icon name="checkmark-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+    <div class="btn-group" style="float: right;">
+      <ion-button class="ionbtn ionredbutton"  (click)="btnExit()">
+        <ion-icon name="close-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+</ion-footer>

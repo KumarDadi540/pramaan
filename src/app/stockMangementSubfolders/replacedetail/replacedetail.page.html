@@ -1,0 +1,24 @@
+<ion-header >
+  <ion-toolbar class="toolbarbg">
+    <ion-title >Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="replacedetails">
+    <div>
+    <ion-row>
+      <ion-col size="9"> 
+         <ion-input type="text"
+       class="width100 ionselectborder"  #input (keyup.enter)="submit()" formControlName="Data">
+       </ion-input>
+       </ion-col>
+      <ion-col size="3">
+        <ion-button class="ionbtn ionredbutton"  (click)="close()">
+          <ion-icon name="close-outline"></ion-icon>  
+        </ion-button> 
+      </ion-col>
+    </ion-row>
+  </div>
+  </form>
+</ion-content>

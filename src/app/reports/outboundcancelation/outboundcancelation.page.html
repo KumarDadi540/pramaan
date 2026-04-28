@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Outbound Cancellation</ion-title>
+
+  
+  </ion-toolbar>
+  <!-- <ion-row>
+    <ion-col offset="4">
+      <p class="alignment" style="text-align: right;padding-left: 8px;">Source:</p>
+    </ion-col>
+    <ion-col >
+       <ion-select class="width100 ionselectborder" (ionChange)="changedevice($event)" placeholder="choose"> 
+        <ion-select-option value="Device">Device</ion-select-option>
+        <ion-select-option value="Server">Server</ion-select-option>
+      </ion-select>
+    </ion-col>
+  </ion-row> -->
+  <ion-row>
+   
+    <ion-col size="12"><ion-input placeholder="Enter SAPID" style="border: 1px solid;" type="text" [(ngModel)]="this.sapid" (keyup.enter)="CheckSapid(this.sapid)"></ion-input></ion-col>
+  <!-- <ion-col size="2">
+    <p><ion-icon (click)="CheckSapid(this.sapid)" name="arrow-forward-outline"></ion-icon></p>
+  </ion-col> -->
+  </ion-row>
+</ion-header>
+
+<ion-content>
+  <div  *ngIf="this.show">
+    <div class="tablebg">
+<ion-row class="ionrowborder1 width100" *ngIf="this.show">
+  <ion-col size="2" class="ioncolborderleft"><b>S.No</b></ion-col>
+  <ion-col size="5" class="ioncolborderleft"><b>SAP ID</b></ion-col>
+  <ion-col size="5"><b>OPTIONS</b></ion-col>
+</ion-row>
+<ion-row class="ionrowborder1 width100"  *ngFor="let data of this.data1;let i=index;">
+  <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+  <ion-col size="5" class="ioncolborderleft">{{data.SapId}}</ion-col>
+  <!-- <ion-col size="5">{{data.StoreLocation}}     
+  </ion-col> -->
+  <ion-col size="5" (click)="removeItem1(data)">
+    DELETE
+    <!-- <ion-icon name="trash-outline" class="ion-text-right"></ion-icon> -->
+  </ion-col>
+</ion-row> 
+</div>
+</div>
+</ion-content>
+<ion-footer>
+  
+  <div class="btn-group" style="padding-right: 7px;">
+    
+    <ion-button (click)="btnExit()"  class="ionbtn1 ionredbutton">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+</ion-footer>

@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Excess / Less Stock Repository</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="newSL">
+  <ion-row>
+    <ion-col size="9">
+      <ion-select class="width100 ionselectborder" style="background: white;" formControlName="source"  multiple="false"  placeholder="choose"> 
+        <ion-select-option value="Device">Device</ion-select-option>
+        <ion-select-option value="Server">Server</ion-select-option>
+      </ion-select>
+    </ion-col>
+    <ion-col  size="3" style="text-align: right;">
+      <ion-button class="buttons" (click)="btnExcessShort()" style="text-transform: none;font-weight: bold;">Fetch</ion-button>
+    </ion-col>
+  </ion-row>
+  </form>
+
+  <div class="tablebg">
+    
+    <ion-row class="ionrowborder1 width100"  *ngFor="let data1 of this.onedataarray1;let i=index;">
+       <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10" *ngIf="data1.InnerId">{{data1.InnerId}}</ion-col>
+      <ion-col size="10" *ngIf="data1.OuterId">{{data1.OuterId}}</ion-col>
+    
+     </ion-row>
+    
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="btn-group" >
+    <ion-button class="iongreenbutton" style="float: left;" (click)="btnManage()">
+      <ion-icon name="checkmark-outline"></ion-icon>
+    </ion-button>
+    <ion-button (click)="btnExit()" style="float:right;"  class="ionredbutton">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+</ion-footer>

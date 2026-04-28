@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Day Statistics</ion-title>
+  </ion-toolbar>
+  <form [formGroup]="DSform">
+    <ion-row>
+      <ion-col class="padding" size="4">
+        <!-- <p class="alignment" style="text-align: left;padding-left: 8px;">Date:</p> -->
+        <ion-datetime palceholder='Date' displayFormat="YYYY-MMM-DD" formControlName="date" placeholder="Select Date"  disable value='{{this.myDate}}'></ion-datetime> 
+      </ion-col>
+      <ion-col size="8" >
+        <!-- <p class="alignment" style="text-align: left;padding-left: 8px;">Source:</p> -->
+        <ion-select class="width100 ionselectborder" formControlName="source" (ionChange)="selecttag($event)"  [(ngModel)]="SeletedProductName"  multiple="false" [selectedText]="SeletedProductName" [ngModelOptions]="{standalone: true}" placeholder="choose source"> 
+          <ion-select-option value="Device">Device</ion-select-option>
+          <ion-select-option value="Server">Server</ion-select-option>
+        </ion-select>
+      </ion-col>
+    </ion-row>
+
+    <div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.date.errors?.required">
+      Please select date.
+    </div>
+    <div class="ion-text-right errormsg" *ngIf="isSubmitted && errorControl.source.errors?.required">
+      Please select source.
+    </div>
+  </form>  
+</ion-header>
+
+<ion-content>
+ 
+   
+   
+
+  <div class="verticalheight" *ngIf="this.show">
+    <ion-row class="ionrowborder">
+      <ion-col size="8" class="ioncolborderleft">Type</ion-col>
+      <ion-col size="4">Count</ion-col>
+    </ion-row>
+    <ion-row class="ionrowborder1 width100"> 
+      <ion-col size='8' class="ioncolborderleft">InBound</ion-col>
+      <ion-col size="4">{{this.CountInbound}}</ion-col>
+    </ion-row>
+    <ion-row class="ionrowborder1 width100"> 
+      <ion-col size='8' class="ioncolborderleft">Pallet</ion-col>
+      <ion-col size="4">{{this.CountPallet}}</ion-col>
+    </ion-row>
+    <ion-row class="ionrowborder1 width100"> 
+      <ion-col size='8' class="ioncolborderleft">OutBound</ion-col>
+      <ion-col size="4">{{this.CountOutBound}}</ion-col>
+    </ion-row>
+  </div>
+
+</ion-content>
+<ion-footer>
+
+  <div class="btn-group" style="float: left;">
+    <ion-button class="ionbtn1 iongreenbutton"  (click)="btnDisplay()">
+      <ion-icon name="checkmark-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button class="ionbtn ionredbutton"  (click)="btnExit()">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+</ion-footer>

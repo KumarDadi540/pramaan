@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Pallet Packaging</ion-title>
+  </ion-toolbar> 
+</ion-header>
+
+<ion-content> 
+  <br>
+    <ion-row>
+      <ion-col size="11" class="borderdate">
+      <ion-item>
+        <ion-label>Date</ion-label>
+        <ion-datetime displayFormat="DD-MM-YYYY" [(ngModel)]="myDate" min="2005" ></ion-datetime>
+      </ion-item>
+    </ion-col>
+    <ion-col size="1">
+      <img class="keyboardheight"  (click)="clickkeyboard('Yes')" *ngIf="this.hideinput" src="../../../assets/images/keyboard.png" alt="">  
+      <img class="keyboardheight"  (click)="clickkeyboard('No')" *ngIf="!this.hideinput" src="../../../assets/keyboard.png" alt="">  
+    </ion-col>
+    </ion-row> 
+    <div class="btn-group" style="float: right;">     
+      <ion-button class="ionbtn iongreenbutton" (click)="btnAdd()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+      <ion-button class="ionbtn1 ionredbutton"  (click)="btnRemove()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <br>
+    <br>
+    <div class="verticalheight width100">
+    <ion-row class="ionrowborder width100">
+      <ion-col size="2" class="ioncolborderleft">S.L</ion-col>
+      <ion-col size="5" class="ioncolborderleft">OuterId</ion-col>
+      <ion-col size="5">Product</ion-col>
+    </ion-row>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.palletdatasavedlocal;let i=index;"  (click)="selectinnerid(data)"  [ngStyle]="data.selected==true && {'background': '#ff7563'}"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="5" class="ioncolborderleft">{{data.palletid}}</ion-col>
+      <ion-col size="5">{{data.ProductName}}</ion-col>
+    </ion-row>
+  </div>
+  <br>
+  
+</ion-content>
+<ion-footer>
+
+    <ion-row>
+      <!-- <ion-col size="2.5">
+        <p class="margintop">Pallet: </p> 
+      </ion-col> -->
+      <ion-col size="9">
+         <ion-input type="text" PlaceHolder="Enter PalletId" *ngIf="this.hideinput" hideKeyboard    (keyup.enter)="btnSave(this.sessioncount1)"  [(ngModel)]="this.palletidchecking"   (ionChange)="palletIdchecking($event)"  class="width100 ionselectborder">
+        </ion-input>
+        <ion-input type="text"  PlaceHolder="Enter PalletId" *ngIf="!this.hideinput" (keyup.enter)="btnSave(this.sessioncount1)"  [(ngModel)]="this.palletidchecking"   (ionChange)="palletIdchecking($event)"  class="width100 ionselectborder">
+        </ion-input>
+        
+      </ion-col>  
+      <ion-col size="3">
+        <p class="margintop textright">Count: {{this.palletdatasavedlocallength1}}</p> 
+      </ion-col>   
+    </ion-row> 
+    
+    <div class="btn-group" style="float: left;">
+      <!-- <ion-button class="ionbtn" (click)="btnNew()">
+        <ion-icon name="create-outline"></ion-icon>
+
+      </ion-button> -->
+      <ion-button class="iongreenbutton"  (click)="btnSave(this.sessioncount1)">
+        <ion-icon name="checkmark-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+    <div class="btn-group" style="float: right;">
+      <ion-button class="ionbtn ionredbutton"  (click)="btnExit()">
+        <ion-icon name="close-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+</ion-footer>

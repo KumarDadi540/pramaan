@@ -1,0 +1,36 @@
+<ion-header >
+  <ion-toolbar class="toolbarbg">
+    <ion-title >Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="alertinboundform">
+    <div>
+    <ion-row>
+      <ion-col size="9">
+      <!-- <ion-input type="text"
+       class="width100 ionselectborder" PlaceHolder="Enter InnerId" *ngIf="this.hideinput" hideKeyboard #input  (keyup.enter)="submit()" formControlName="inboundid">
+       </ion-input>
+       <ion-input type="text"
+       class="width100 ionselectborder" *ngIf="!this.hideinput" #input  (keyup.enter)="submit()" formControlName="inboundid" >
+       </ion-input> -->
+       <ion-input type="text"
+       class="width100 ionselectborder"  *ngIf="this.hideinput" hideKeyboard (keydown.Tab)="Tabclick($event)"  #input  (keyup.enter)="submit()" formControlName="inboundid" >
+       </ion-input>
+       <ion-input type="text"
+       class="width100 ionselectborder" *ngIf="!this.hideinput"  #input (keydown.Tab)="Tabclick($event)"  (keyup.enter)="submit()" formControlName="inboundid" >
+       </ion-input>
+      </ion-col>
+      <ion-col size="3">
+        <ion-button class="ionbtn ionredbutton"  (click)="close()">
+          <ion-icon name="close-outline"></ion-icon>  
+        </ion-button>
+        <!-- <p class="close" (click)="close()">
+        <ion-icon class="iconfontsize" name="close"></ion-icon>
+      </p> -->
+      </ion-col>
+    </ion-row>
+  </div>
+  </form>
+</ion-content>

@@ -1,0 +1,124 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Setup</ion-title>
+  </ion-toolbar>
+  </ion-header>
+<ion-content class="content">
+  <form [formGroup]="setupForm">
+<ion-row>
+  <ion-col offset="2"  size="8" >    
+       <ion-item lines="none">
+        <ion-checkbox checked="{{this.checked}}" (ionChange)="itemcodeprefix($event)"></ion-checkbox>
+        <ion-label class="ion-text-right">Item Code has prefix</ion-label>
+       
+      </ion-item>
+      </ion-col>
+  <ion-col size="2">
+     <ion-input  class="ionselectborder" value="{{this.ItemCodePrefix}}"  formControlName="ichp"  type="text">
+    </ion-input>   </ion-col>
+</ion-row>
+<!-- <ion-row>
+  <ion-col   size="6"  class="ion-text-right">    
+    <p>
+      Header:</p>
+      </ion-col>
+  <ion-col size="6">
+     <ion-input  class="ionselectborder" value="{{this.Header}}"  readonly type="text">
+    </ion-input>   </ion-col>
+</ion-row> -->
+<ion-row>
+  <ion-col offset="2" size="8" class="ion-text-right">
+    <p>
+    InnerId Prefix:</p></ion-col>
+  <ion-col size="2">
+   <ion-input type="text" value="{{this.InnerIdPrefix}}" formControlName="inneridprefix"  class="ionselectborder">
+    </ion-input>
+   </ion-col>
+</ion-row>
+<ion-row>
+  <ion-col offset="2" size="8" class="ion-text-right">
+    <p>
+    OuterId Prefix:
+  </p>
+  </ion-col>
+  <ion-col size="2">
+   <ion-input type="text" value="{{this.OuterIdPrefix}}" class="ionselectborder" formControlName="outeridprefix" ></ion-input>
+   </ion-col>
+</ion-row>
+<ion-row>
+  <ion-col size="6"  class="ion-text-right">
+    <p> InnerId Series From:</p>
+   </ion-col>
+  <ion-col size="6">
+   <ion-input type="number" value="{{this.InnerIdStartNumber}}" formControlName="inneridseriesstart"   class="ionselectborder">
+   </ion-input> 
+  </ion-col>
+</ion-row>
+<ion-row>
+  <ion-col size="6"  class="ion-text-right">
+    <p>
+    InnerId Series To:</p>
+  </ion-col>
+  <ion-col size="6">
+   <ion-input type="number"  value="{{this.InnerIdEndNumber}}" formControlName="inneridseriesend"  class="ionselectborder">
+  </ion-input>
+
+  </ion-col>
+</ion-row>
+<ion-row>
+  <ion-col size="6" class="ion-text-right">
+    <p>OuterId Series From:</p></ion-col>
+  <ion-col size="6">
+   <ion-input type="number"  value="{{this.OuterIdStartNumber}}" formControlName="outeridseriesstart"  class="ionselectborder">
+  </ion-input>
+  </ion-col>
+</ion-row>
+<ion-row>
+  <ion-col size="6" class="ion-text-right">
+    <p>OuterId Series To:</p></ion-col>
+  <ion-col size="6">
+   <ion-input type="number"  value="{{this.OuterIdEndNumber}}" formControlName="outeridseriesend"  class="ionselectborder">
+  </ion-input> 
+  </ion-col>
+</ion-row>
+<div style="text-align: right;">
+  <ion-radio-group formControlName="networkmode"  value="{{this.networkmode}}">
+    <ion-row>
+      <ion-col size="6">
+        <ion-item  lines="none" class="ion-text-right">          
+          <ion-radio value="online"  style="margin-left: 36px;"></ion-radio>
+          <ion-label> On-Line</ion-label>
+        </ion-item>
+      </ion-col>
+      <ion-col size="6">
+        <ion-item  lines="none"  class="ion-text-right">          
+          <ion-radio value="offline" style="margin-left: 36px;"></ion-radio>
+          <ion-label>Off-Line</ion-label>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+   
+
+   
+    </ion-radio-group>
+ 
+</div>
+</form>
+<!-- <div>
+  <ion-button class="ionbtn"  (click)="btnSave()">Save</ion-button>
+  <ion-button class="ionbtn1"  (click)="btnExit()">Exit</ion-button>
+
+</div> -->
+</ion-content>
+<ion-footer>  
+    <div class="btn-group">
+      <ion-button class="ionbtn iongreenbutton"  (click)="btnSave()">
+        <ion-icon name="checkmark-outline"></ion-icon>
+
+      </ion-button>
+      <ion-button class="ionbtn1 ionredbutton"   style="float: right;" (click)="btnExit()">
+        <ion-icon name="close-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+</ion-footer>

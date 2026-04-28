@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Stock E to D</ion-title>
+  </ion-toolbar> 
+  <ion-row> 
+    <ion-col size="12">
+      <ion-item class="borderfordate">
+        <ion-label>Dt:</ion-label>
+        <ion-datetime displayFormat="DD-MM-YYYY" readonly [(ngModel)]="myDate" min="2005" ></ion-datetime>
+      </ion-item>
+    </ion-col> 
+  </ion-row>
+</ion-header>
+
+<ion-content> 
+   <div class="verticalheight width100">
+    <ion-row class="ionrowborder width100">
+      <ion-col size="2" class="ioncolborderleft">S.L</ion-col>
+      <ion-col size="10">OuterId</ion-col> 
+    </ion-row>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.Data2;let i=index;" (click)="selectinnerid(data)"  [ngStyle]="data.selected==true && {'background': '#ff7563'}"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="10">{{data.OuterId}}</ion-col>
+   
+    </ion-row>
+  </div>
+  <br>
+  
+</ion-content>
+<ion-footer>
+    <div class="btn-group" style="float: left;">
+      
+      <ion-button class="iongreenbutton"  (click)="btnSave()">
+        <ion-icon name="checkmark-outline"></ion-icon>
+
+      </ion-button>
+    </div>
+    <div class="btn-group" style="float: right;">
+      <ion-button class="ionbtn ionredbutton"  (click)="btnExit()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+</ion-footer>

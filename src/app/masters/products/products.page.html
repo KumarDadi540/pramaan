@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>Products</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar class="serach" placeholder="Filter Products" [(ngModel)]="term" animated="true"></ion-searchbar>
+  </ion-toolbar>
+
+    <div>
+  <ion-row class="ionrowborder">
+    <ion-col size="8" class="ioncolborderleft">Product</ion-col>
+    <ion-col size="4">Code</ion-col>
+  </ion-row>
+</div>
+</ion-header>
+
+<ion-content> 
+  <!-- <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      loadingText="Loading more data..."> -->
+      <ion-row class="ionrowborder1" *ngFor="let product of Products | filter:term" (click)="select(product)" [ngStyle]="product.selected==true && {'background': '#ff7563'}">
+        <ion-col size="8" class="ioncolborderleft">{{product.ProductName}}</ion-col>
+        <ion-col size="4">{{product.ProductCode}}</ion-col>
+      </ion-row>
+    <!-- </ion-infinite-scroll-content>
+  </ion-infinite-scroll>  -->
+</ion-content>
+<ion-footer>
+  <ion-row>
+    <p>Total Products: {{this.length}}</p>
+  </ion-row>
+    <div class="btn-group" style="float: left;">
+      <ion-button class="ionbtn fontsizebtn" (click)="btnEdit()">
+        <ion-icon name="create-outline"></ion-icon>
+
+      </ion-button>
+      <ion-button class="ionbtn1 iongreenbutton"  (click)="btnimportalert()">
+        <ion-icon name="download-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="btn-group" style="float: right;">
+      <ion-button class="ionbtn ionredbutton"  (click)="btnExit()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+</ion-footer>

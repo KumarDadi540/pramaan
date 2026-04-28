@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar class="toolbarbg">
+    <ion-title>WH Returns</ion-title>
+  </ion-toolbar>
+  <ion-row>
+     <ion-col size="12">
+      <ion-input (ionChange)="clear($event)" (keyup.enter)="checksapidnew()"  [(ngModel)]="checksapidinput"  class="ionselectborder bgcolor"  placeholder="Enter SAP Id"  type="text" style="background: white;">
+     </ion-input>   
+    </ion-col>
+  </ion-row>
+  <!-- <ion-row > -->
+     
+      <ion-searchbar *ngIf="this.show" style="padding: 0 5px 5px 5px;" placeholder="Filter OuterId" [(ngModel)]="filtername" animated="true"></ion-searchbar>
+ 
+ <!-- </ion-row> -->
+</ion-header>
+
+<ion-content class="contentbg">
+  
+  <div   style="border:solid 1px">
+    
+    <ion-row class="ionrowborder1 width100"> 
+      <ion-col size="2" class="ioncolborderleft">S.No</ion-col>
+      <ion-col size="5" class="ioncolborderleft">OuterId</ion-col>
+      <ion-col size="5">
+        <ion-tem>
+        <ion-checkbox slot="end" checked="{{this.checked1}}" (click)="checkedalldata()"></ion-checkbox>
+      </ion-tem>
+      </ion-col>
+    </ion-row>
+    <ion-row class="ionrowborder1 width100" *ngFor="let data of this.OutBounddatadetails | filter:filtername;let i=index;"> 
+      <ion-col size="2" class="ioncolborderleft">{{i+1}}</ion-col>
+      <ion-col size="5" class="ioncolborderleft" *ngIf="data.OuterId">{{data.OuterId}}</ion-col>
+   
+   <ion-col size="5" >  
+    <ion-tem>
+    <ion-checkbox slot="end" checked="{{this.checked2}}" (ionChange)="checked($event,i,data)"  [(ngModel)]="data.selected"></ion-checkbox>
+  </ion-tem>
+</ion-col>
+ </ion-row>
+  </div>
+ 
+</ion-content>
+<ion-footer class="footerbg">
+  <ion-row>    
+    <ion-col size="12">
+      <ion-input placeholder="Enter STN Number"  [(ngModel)]="STNnumber" class="ionselectborder bgcolor"   type="text" style="background: white;">
+      </ion-input>   
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size="12">
+      <p style="text-align: left;">Total Ids: {{this.length}}</p>
+    </ion-col>     
+  </ion-row>
+  <div class="btn-group" style="float: left;">  
+    <ion-button class="iongreenbutton" (click)="btnClick()">
+      <ion-icon name="checkmark-outline"></ion-icon>
+    </ion-button>
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button class="ionredbutton" (click)="btnExt()">
+      <ion-icon name="close-outline"></ion-icon>
+    </ion-button>
+  </div> 
+</ion-footer>

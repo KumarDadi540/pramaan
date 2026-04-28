@@ -1,0 +1,43 @@
+
+
+<ion-header>
+  <ion-toolbar>
+    <span>
+    <img src="../../assets/images/logo_big.png" style="width: 85px;"/>
+    <h4 class="warehouseTitle">Warehouses</h4>
+  </span>
+  </ion-toolbar>
+  <ion-row class="ionrowborder">
+    <ion-col size="8">Warehouse</ion-col>
+    <ion-col size="4" class="ioncolborderleft">Code</ion-col>
+  </ion-row>
+</ion-header>
+<ion-content> 
+  
+        <ion-item-sliding *ngFor = "let details of warehousedisplaydetails;let even = even; let odd = odd"  [ngClass]="{ odd: odd, even: even }">
+          <ion-item style="width:100%;" [ngClass]="{ odd: odd, even: even }">
+         <ion-row style="width:100%;">
+          <ion-col size="8" class="ioncolborderleft">{{details.WHName}}</ion-col>
+          <ion-col size="4">{{details.Wid}}</ion-col>
+         </ion-row>
+          </ion-item>
+          <ion-item-options>
+            <button class="backgroundbtncolor" (click)="selectwarehouse(details)">
+              <ion-icon name="arrow-forward"></ion-icon> Select</button>
+          </ion-item-options>
+        </ion-item-sliding>
+       
+</ion-content>
+<ion-footer>
+  <div class="btn-group" style="float: left;">
+    <ion-button class="iongreenbutton" (click)="newWarehouse()">
+      <ion-icon name="pencil-outline"></ion-icon>
+      
+    </ion-button>
+  </div>
+  <div class="btn-group" style="float: right;">
+    <ion-button class="ionredbutton" (click)="btnExt()">
+      <ion-icon name="close-outline"></ion-icon>
+    </ion-button>
+  </div> 
+</ion-footer>

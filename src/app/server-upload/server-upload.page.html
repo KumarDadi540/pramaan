@@ -1,0 +1,35 @@
+
+<ion-content>
+  <div class="bgAuth">
+   <ion-row style="padding-top: 30%;">
+     
+     <ion-col size="12"><h1 class="title1 ion-text-center">Server Upload</h1></ion-col>
+   </ion-row>
+   <br><br>
+   <ion-row>
+     <ion-col class="boundTitles"><p>In bound:</p></ion-col>
+     <ion-col class="boundCount"><p class="countBg">{{this.inboundmaincount1}}</p></ion-col>
+   </ion-row>
+   <ion-row>
+    <ion-col class="boundTitles"><p>Pallets:</p></ion-col>
+    <ion-col class="boundCount"><p class="countBg">{{this.palletmaincount1}}</p></ion-col>
+   </ion-row>
+   <ion-row>
+    <ion-col class="boundTitles"><p>Out bound</p></ion-col>
+    <ion-col class="boundCount"><p class="countBg">{{this.outboundmaincount1}}</p></ion-col>
+   </ion-row>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+  <div class="btn-group" style="float:right;">
+    <ion-button class="ionbtn iongreenbutton" (click)="btnUpload()">
+      <ion-icon name="cloud-upload-outline"></ion-icon>
+    </ion-button>
+    <ion-button class="ionbtn1 ionredbutton" (click)="btnExit()">
+      <ion-icon name="close-outline"></ion-icon>
+
+    </ion-button>
+  </div>
+</ion-toolbar>
+</ion-footer>
